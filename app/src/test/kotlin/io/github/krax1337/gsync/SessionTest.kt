@@ -84,7 +84,7 @@ class SessionTest {
         assertEquals(Condition(batteryPercent = 50, temperatureC = 27), session.readCondition())
         assertEquals(fiveAlarms, session.readAlarms())
         assertEquals(600, session.readTimer())
-        assertEquals(true, session.readSettings().classicFont)
+        assertEquals(true, WatchSettings.decode(session.readSettingsFrame()).classicFont)
         assertEquals(AutoSync(enabled = true, minute = 55), session.readAutoSync())
         assertEquals(listOf("read 28", "read 15", "read 16", "read 18", "read 13", "read 11"), watch.log)
     }

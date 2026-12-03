@@ -417,8 +417,12 @@ class WatchManager(private val context: Context) : WatchActions {
             update(peer) { if (it.timerPending) it else it.copy(timerSeconds = timer) }
         }
         optional(peer) {
-            val settings = session.readSettings()
-            update(peer) { if (it.settingsPending) it else it.copy(settings = settings) }
+            val frame = session.readSettingsFrame()
+            val settings = WatchSettings.decode(frame)
+            // Read after the edits were written: what the watch made of them is what a report needs.
+            update(peer) { saved ->
+                (if (saved.settingsPending) saved else saved.copy(settings = settings)).withDiagnostic("settings", frame)
+            }
         }
         optional(peer) {
             val autoSync = session.readAutoSync()
@@ -434,6 +438,10 @@ class WatchManager(private val context: Context) : WatchActions {
 
     private suspend fun update(peer: Connected, transform: (SavedWatch) -> SavedWatch) =
         store.update { it.with(peer.address, transform) }
+
+    /** This watch with [frame] among the lines of its bug report, in place of an earlier one of that [label]. */
+    private fun SavedWatch.withDiagnostic(label: String, frame: ByteArray): SavedWatch =
+        copy(syncData = syncData.filterNot { it.startsWith("$label ") } + "$label ${frame.toHex()}")
 
     /** One part of an exchange that the rest does not depend on: a refusal is shown, not thrown. */
     private suspend fun optional(peer: Connected, part: suspend () -> Unit) {

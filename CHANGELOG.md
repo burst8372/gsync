@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-03
+
+### Changed
+
+- Diagnostics also show the settings as the watch sent them, read after your edits were written. For reports of a setting that does not take, like the date format on the GBD-200.
+- The Clock face setting says that it changes the app only, not the watch.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added

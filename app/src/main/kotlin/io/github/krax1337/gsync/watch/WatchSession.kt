@@ -143,7 +143,8 @@ class WatchSession(private val link: WatchLink, private val profile: WatchProfil
         write(Timer.applyTo(link.request(Feature.TIMER), seconds))
     }
 
-    suspend fun readSettings(): WatchSettings = WatchSettings.decode(link.request(Feature.SETTINGS))
+    /** The settings as the watch sends them: [WatchSettings.decode] reads them, and bug reports quote them. */
+    suspend fun readSettingsFrame(): ByteArray = link.request(Feature.SETTINGS)
 
     suspend fun writeSettings(settings: WatchSettings) = write(settings.applyTo(link.request(Feature.SETTINGS), profile.settings))
 

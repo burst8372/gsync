@@ -212,7 +212,7 @@ private fun SettingsList(
         Section("App") {
             SettingRow(
                 title = "Clock face",
-                supporting = "How the clock on the Watch tab is drawn",
+                supporting = "How the clock is drawn in this app. Nothing changes on the watch",
                 onClick = { dialog = SettingsDialog.FACE },
                 trailing = { ValueText(state.faceChoice.label) },
             )

@@ -31,11 +31,11 @@ Unofficial project, not affiliated with Casio. G-SHOCK and CASIO are trademarks 
 | Status | Models | What it means |
 | --- | --- | --- |
 | **Confirmed** | GW-BX5600 | Time sync checked on a real watch. Alarms, timer, settings, background sync and the phone finder have unit tests but still wait for their first check on hardware |
-| **Experimental, time sync reported** | GMW-B5000, GA-B2100 | An owner synced the time on both and sent the diagnostics ([#1](https://github.com/krax1337/gsync/issues/1)). Alarms, timer and settings have not been reported on yet |
+| **Experimental, time sync reported** | GMW-B5000, GA-B2100, GBD-200 | Owners synced the time and sent the diagnostics ([#1](https://github.com/krax1337/gsync/issues/1)). Alarms and timer have not been reported on yet. On the GBD-200 the date format does not take |
 | **Experimental** | GW-B5600, GW-B5000, GMW-BZ5000, MRG-B5000, GCW-B5000, DW-B5600 | Written from what is known about the protocol. Nobody has tried G-Sync on these yet |
 | **Experimental** | GM-B2100, GBM-2100, GA-B001, GA-B010, G-B001, GPR-B1000 | Same |
 | **Experimental** | GST-B200, GST-B300, GST-B400, GST-B500, GST-B600, ECB-900, ECB-950 | Same |
-| **Experimental** | GBD-100, GBD-200, GBD-300, GBD-H1000, GBX-100, GBD-800, GMD-B800, GBA-800, GBA-900, GBA-950, ABL-100WE, F-B100W, BSA-B100 | Same, and the timer is left alone |
+| **Experimental** | GBD-100, GBD-300, GBD-H1000, GBX-100, GBD-800, GMD-B800, GBA-800, GBA-900, GBA-950, ABL-100WE, F-B100W, BSA-B100 | Same, and the timer is left alone |
 | **Not supported** | Everything else, among them watches that stay connected all day (DW-H5600, ECB-30), watches with hands only (MTG, EQB) and the first Bluetooth generation (GB-6900B) | The app shows them when pairing but does not connect |
 
 The app shows only what a model has, and marks an experimental watch as such. On an experimental model the home city and time zone stay the way they are set on the watch.
@@ -53,7 +53,7 @@ Requirements: Android 13 or newer and a watch from the table above.
 4. **Battery:** in the app's Settings tab, tap "Battery optimisation" and choose "Unrestricted". Without it Android may delay background sync.
 
 > [!NOTE]
-> **Google Play Protect may warn you, or call the app harmful.** It says that about apps it has not seen before, and G-Sync is new and not on Google Play. You can let it scan the app and then install. You do not have to take that on trust: the whole source is in this repository, the app asks for no access to your messages, calls, location or files, and every APK can be checked against the release key (see "Verify the download" below).
+> **Google Play Protect may stop the install with "Harmful app blocked".** It says that about apps it has not seen before, and G-Sync is new and not on Google Play. In that window tap the small **Install anyway** above the button; the large **OK** cancels the install. If it offers to scan the app first, decline: the scan is what ends in this window. You do not have to take the app on trust: the whole source is in this repository, it asks for no access to your messages, calls, location or files, and every APK can be checked against the release key (see "Verify the download" below).
 
 From then on the watch syncs four times a day. To sync right now, press the lower-right button on the watch.
 
