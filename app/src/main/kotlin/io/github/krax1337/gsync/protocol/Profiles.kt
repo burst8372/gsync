@@ -108,7 +108,9 @@ object WatchProfiles {
         hasHourlySignal = true,
         hasTimer = true,
         hasAutoSync = true,
-        settings = Setting.entries.toSet(),
+        // No weekday language: Casio's guides for the module (3578, and 3575 of the GMW-BZ5000)
+        // have none, and the watch drops one that is written.
+        settings = Setting.entries.toSet() - Setting.LANGUAGE,
         shortLight = "1.5 s",
         longLight = "3 s",
         hasBattery = true,
@@ -186,8 +188,11 @@ object WatchProfiles {
         // frame of the watches above fits those is not known, so the timer is left alone.
         family(STANDARD.copy(hasTimer = false), "GBA-800", "GBA-900", "GBA-950")
         val tracker = autoLight.copy(hasTimer = false, hasTemperature = false)
+        // Casio's guides for these five have neither a date order nor a weekday language, and a
+        // GBD-200 kept its date the way it was when the order was written.
+        val sports = tracker.settings - Setting.DATE_FORMAT - Setting.LANGUAGE
         family(
-            tracker.copy(cityRegister = CityRegister.HOME_TIME, face = ClockFace.SPORTS),
+            tracker.copy(settings = sports, cityRegister = CityRegister.HOME_TIME, face = ClockFace.SPORTS),
             "GBD-100", "GBD-200", "GBD-300", "GBD-H1000", "GBX-100",
         )
         val bare = tracker.copy(hasBattery = false, cityRegister = CityRegister.NONE)

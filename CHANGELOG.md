@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-03
+
+### Fixed
+
+- The GW-BX5600 and GMW-BZ5000 no longer offer a weekday language. These watches have none and show the weekday in English: a language picked in the app never reached the display and was back to English after the next connection.
+- The GBD-100, GBD-200, GBD-300, GBD-H1000 and GBX-100 no longer offer a date order or a weekday language, which Casio's guides for these watches do not have. Reported on a GBD-200, where the date order did not take.
+
 ## [0.3.1] - 2026-12-03
 
 ### Changed

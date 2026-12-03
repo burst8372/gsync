@@ -25,7 +25,7 @@ class ProfilesTest {
             hasHourlySignal = true,
             hasTimer = true,
             hasAutoSync = true,
-            settings = Setting.entries.toSet(),
+            settings = Setting.entries.toSet() - Setting.LANGUAGE,
             shortLight = "1.5 s",
             longLight = "3 s",
             hasBattery = true,
@@ -78,6 +78,7 @@ class ProfilesTest {
         assertTrue(tracker.hasBattery)
         assertFalse(tracker.hasTemperature)
         assertFalse(tracker.hasTimer)
+        assertFalse(Setting.LANGUAGE in tracker.settings || Setting.DATE_FORMAT in tracker.settings)
 
         val retro = of("CASIO ABL-100WE")
         assertFalse(retro.hasBattery || retro.hasTemperature || retro.hasTimer)

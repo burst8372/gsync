@@ -31,7 +31,7 @@ Unofficial project, not affiliated with Casio. G-SHOCK and CASIO are trademarks 
 | Status | Models | What it means |
 | --- | --- | --- |
 | **Confirmed** | GW-BX5600 | Time sync checked on a real watch. Alarms, timer, settings, background sync and the phone finder have unit tests but still wait for their first check on hardware |
-| **Experimental, time sync reported** | GMW-B5000, GA-B2100, GBD-200 | Owners synced the time and sent the diagnostics ([#1](https://github.com/krax1337/gsync/issues/1)). Alarms and timer have not been reported on yet. On the GBD-200 the date format does not take |
+| **Experimental, time sync reported** | GMW-B5000, GA-B2100, GBD-200 | Owners synced the time and sent the diagnostics ([#1](https://github.com/krax1337/gsync/issues/1)). Alarms, timer and settings have not been reported on yet |
 | **Experimental** | GW-B5600, GW-B5000, GMW-BZ5000, MRG-B5000, GCW-B5000, DW-B5600 | Written from what is known about the protocol. Nobody has tried G-Sync on these yet |
 | **Experimental** | GM-B2100, GBM-2100, GA-B001, GA-B010, G-B001, GPR-B1000 | Same |
 | **Experimental** | GST-B200, GST-B300, GST-B400, GST-B500, GST-B600, ECB-900, ECB-950 | Same |
@@ -89,7 +89,7 @@ The certificate SHA-256 digest must be:
 
 ## 🧰 What it controls
 
-What follows is the GW-BX5600. Other models have a subset.
+What follows is the GW-BX5600. Other models have a subset, and those with a weekday language on the watch get that setting too.
 
 | Area | What you can set |
 | --- | --- |
@@ -97,7 +97,7 @@ What follows is the GW-BX5600. Other models have a subset.
 | **Automatic sync** | On or off, and the minute past the hour at which the watch connects |
 | **Alarms** | Four alarms and the snooze alarm, hourly time signal |
 | **Timer** | Countdown start value, with presets from 1 minute to 1 hour or any custom value |
-| **Display** | 12/24-hour time, day.month or month.day, weekday language, Standard or Classic digits |
+| **Display** | 12/24-hour time, day.month or month.day, Standard or Classic digits |
 | **Light** | Auto light, short or long illumination |
 | **Sound and power** | Button tone, power saving |
 | **Phone finder** | Hold the lower-right button on the watch for five seconds and the phone rings, even on silent |

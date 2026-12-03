@@ -71,6 +71,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.krax1337.gsync.protocol.AutoSync
 import io.github.krax1337.gsync.protocol.Language
+import io.github.krax1337.gsync.protocol.Setting
 import io.github.krax1337.gsync.protocol.Support
 import io.github.krax1337.gsync.protocol.Trigger
 import io.github.krax1337.gsync.protocol.WatchProfile
@@ -131,7 +132,8 @@ internal fun WatchScreen(
             clock = state.clock,
             use24Hour = use24Hour,
             dayFirst = dayFirst,
-            language = settings?.language ?: Language.ENGLISH,
+            // A watch without the setting writes its weekdays in English, whatever that byte says.
+            language = settings?.language?.takeIf { Setting.LANGUAGE in profile.settings } ?: Language.ENGLISH,
             face = face,
             classicDigits = classicDigits,
         )
