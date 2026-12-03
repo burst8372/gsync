@@ -31,8 +31,9 @@ Unofficial project, not affiliated with Casio. G-SHOCK and CASIO are trademarks 
 | Status | Models | What it means |
 | --- | --- | --- |
 | **Confirmed** | GW-BX5600 | Time sync checked on a real watch. Alarms, timer, settings, background sync and the phone finder have unit tests but still wait for their first check on hardware |
-| **Experimental** | GW-B5600, GW-B5000, GMW-B5000, GMW-BZ5000, MRG-B5000, GCW-B5000, DW-B5600 | Written from what is known about the protocol. Nobody has tried G-Sync on these yet |
-| **Experimental** | GA-B2100, GM-B2100, GBM-2100, GA-B001, GA-B010, G-B001, GPR-B1000 | Same |
+| **Experimental, time sync reported** | GMW-B5000, GA-B2100 | An owner synced the time on both and sent the diagnostics ([#1](https://github.com/krax1337/gsync/issues/1)). Alarms, timer and settings have not been reported on yet |
+| **Experimental** | GW-B5600, GW-B5000, GMW-BZ5000, MRG-B5000, GCW-B5000, DW-B5600 | Written from what is known about the protocol. Nobody has tried G-Sync on these yet |
+| **Experimental** | GM-B2100, GBM-2100, GA-B001, GA-B010, G-B001, GPR-B1000 | Same |
 | **Experimental** | GST-B200, GST-B300, GST-B400, GST-B500, GST-B600, ECB-900, ECB-950 | Same |
 | **Experimental** | GBD-100, GBD-200, GBD-300, GBD-H1000, GBX-100, GBD-800, GMD-B800, GBA-800, GBA-900, GBA-950, ABL-100WE, F-B100W, BSA-B100 | Same, and the timer is left alone |
 | **Not supported** | Everything else, among them watches that stay connected all day (DW-H5600, ECB-30), watches with hands only (MTG, EQB) and the first Bluetooth generation (GB-6900B) | The app shows them when pairing but does not connect |
